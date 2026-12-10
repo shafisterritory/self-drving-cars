@@ -1,0 +1,56 @@
+# Parameters
+
+# trajectory to follow
+waypoints_file: ./results/recorded_trajectory.txt
+
+# Sampling Time
+sampling_time: 0.05
+ 
+model:
+  L: 2.7
+
+# Controller related parameters
+control:
+
+  strategy: pid # pid/pure-pursuit/stanley
+ 
+  # Actuation 
+  max_throttle: 0.75
+  max_brake : 0.3
+  max_steering : 0.8
+   
+  # Longitudinal controller
+  longitudinal:
+
+    # Tune these parameters (velocity -> throttle/brake)
+    pid:
+      K_P: 0.8
+      K_D: 0.05
+      K_I: 0.1
+
+  # Lateral controller
+  lateral:
+
+    # Tune these parameters (cross-track error -> steering)
+    pid:
+      K_P: 1.0
+      K_D: 0.05
+      K_I: 0.0
+
+    # Tune these parameters
+    pure-pursuit:
+     min_lookahead: 3.0
+     K_pp: 0.5
+
+    # Tune this parameter
+    stanley:
+      K_cte: 0.5
+
+planning:
+  max_len: 20.0
+  min_distance: 2.0
+  hop_resolution: 1.0
+  speed_limit: 50.0
+
+  lookahead_time: 2.0
+  local_resolution: 0.5
